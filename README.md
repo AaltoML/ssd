@@ -85,6 +85,32 @@ model forward pass. We preserve this experimental implementation; it is not
 spatial masking of latent pixels. The optional U-Net `--multi-mask` instead uses
 `2 * round(1 / (1 - η))` element-wise masks.
 
+## License
+
+This repository combines code we wrote for SSD with code from other projects,
+so different parts are under different licences.
+
+**Our code is under the [MIT License](LICENSE-MIT).** This covers the files
+written for SSD:
+
+- `dit/loss_masking.py`
+- `scripts/`
+- `tests/`
+- `configs/`
+
+**Code derived from other projects keeps its original licence.** This includes
+our SSD changes inside those files.
+
+| Path | Based on | Licence |
+|---|---|---|
+| `flow_matching/`, `unet/` | [facebookresearch/flow_matching](https://github.com/facebookresearch/flow_matching) | [CC BY-NC 4.0](LICENSE) |
+| `dit/` (except `loss_masking.py` and `evaluator.py`) | [facebookresearch/DiT](https://github.com/facebookresearch/DiT) | [CC BY-NC 4.0](dit/LICENSE.txt) |
+| `dit/evaluator.py` | [openai/guided-diffusion](https://github.com/openai/guided-diffusion/tree/main/evaluations) | MIT |
+
+CC BY-NC 4.0 permits non-commercial use only, so training with the U-Net or
+DiT code in this repository falls under those terms. The MIT-licensed
+`dit/loss_masking.py` can be reused on its own.
+
 ## Citation
 
 If you use SSD in your research, please cite our NeurIPS 2026 paper:
